@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive — simulador de paraquedismo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🪂 Skydive</h1>
+    <p>Salta dos 2500 m, controla a queda, abre o velame entre os 700 e os 1100 m
+       e aterra no alvo. No fim, o instrutor faz o debriefing.</p>
+  </header>
+
+  <section id="game">
+    <canvas id="canvas" width="960" height="540" aria-label="Vista lateral do salto"></canvas>
+    <div id="hud" aria-live="off">
+      <span>Altitude <strong id="hud-alt">2500 m</strong></span>
+      <span>Velocidade <strong id="hud-speed">0 km/h</strong></span>
+      <span>Posição <strong id="hud-pos">barriga</strong></span>
+      <span>Vento <strong id="hud-wind">0 m/s</strong></span>
+      <span>Alvo <strong id="hud-target">250 m</strong></span>
+    </div>
+    <p id="radio" role="status">📻 Instrutor: pronto quando estiveres. Prime «Saltar».</p>
+    <div id="controls">
+      <button id="btn-jump" type="button">Saltar</button>
+      <button id="btn-deploy" type="button" disabled>Abrir paraquedas (Espaço)</button>
+      <button id="btn-restart" type="button">Novo salto (R)</button>
+    </div>
+    <div id="touch" aria-label="Controlos táteis">
+      <button data-hold="left" type="button">◀</button>
+      <button data-hold="right" type="button">▶</button>
+      <button id="btn-position" type="button">Posição</button>
+      <button data-hold="brake" type="button">Travar / flare</button>
+    </div>
+    <p id="keys">
+      Teclas: <kbd>1</kbd> barriga · <kbd>2</kbd> cabeça para baixo · <kbd>3</kbd> tracking ·
+      <kbd>A</kbd>/<kbd>D</kbd> ou <kbd>←</kbd>/<kbd>→</kbd> rumo ·
+      <kbd>Espaço</kbd> abrir · <kbd>S</kbd> travar/flare · <kbd>P</kbd> pausa · <kbd>R</kbd> recomeçar
+    </p>
+    <article id="debrief" hidden>
+      <h2>Debriefing do instrutor</h2>
+      <p id="debrief-text"></p>
+      <p id="debrief-meta"></p>
+    </article>
+  </section>
+
+  <footer>
+    <p>Simulador/jogo — não é formação de paraquedismo. Física simplificada mas
+       calibrada: velocidade terminal ≈200 km/h de barriga, abertura em ~3 s,
+       descida sob velame ≈5 m/s, AAD aos 225 m.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
