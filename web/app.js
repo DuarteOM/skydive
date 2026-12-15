@@ -152,6 +152,32 @@ function stats() {
   };
 }
 
+
+function localDebrief(st) {
+  const parts = [];
+  if (st.aad_fired) {
+    parts.push("O AAD teve de abrir o reserva por ti — isso é o último recurso, não um plano. Abre o principal bem acima dos 700 m.");
+  } else if (st.deploy_altitude_m === null) {
+    parts.push("Nunca abriste o paraquedas. Sem velame, não há segunda oportunidade.");
+  } else if (st.deployed_late) {
+    parts.push(`Abriste aos ${st.deploy_altitude_m} m, perigosamente tarde. Aponta para abrir entre os 700 e os 1100 m.`);
+  } else if (st.deployed_early) {
+    parts.push(`Abriste aos ${st.deploy_altitude_m} m, muito cedo: ficaste à deriva no vento. Espera até perto dos 900 m.`);
+  } else {
+    parts.push(`Boa altitude de abertura: ${st.deploy_altitude_m} m, dentro da janela ideal.`);
+  }
+  const v = st.landing_vertical_ms;
+  if (v !== null && v <= 3.5) parts.push(`Aterragem suave a ${v.toFixed(1)} m/s — o flare foi bem cronometrado.`);
+  else if (v !== null && v <= 6) parts.push(`Aterraste a ${v.toFixed(1)} m/s. Faz o flare (travar) mesmo antes do toque.`);
+  else if (v !== null) parts.push(`Impacto a ${v.toFixed(1)} m/s — demasiado rápido. Trava antes de tocar.`);
+  const d = st.distance_to_target_m;
+  if (d <= 10) parts.push(`E caíste a ${d} m do alvo. Excelente precisão!`);
+  else if (d <= 60) parts.push(`Ficaste a ${d} m do alvo; ajusta o rumo mais cedo sob velame.`);
+  else parts.push(`Ficaste a ${d} m do alvo. Sob velame, voa para o alvo desde a abertura e corrige o vento.`);
+  parts.push(`Pontuação: ${st.score}/1000. Bora para o próximo salto?`);
+  return parts.join(" ");
+}
+
 async function onLanded() {
   $("btn-deploy").disabled = true;
   say(`${outcome()} — ${score()}/1000. A pedir o debriefing…`);
@@ -174,10 +200,10 @@ async function onLanded() {
         ? "Debriefing gerado pela OpenAI (1 chamada por salto)."
         : "Instrutor local" + (data.warning ? ` (${data.warning})` : "") + ".";
   } catch (error) {
-    $("debrief-text").textContent =
-      `Aterraste a ${(s.landingVy ?? 0).toFixed(1)} m/s, a ${Math.round(Math.abs(s.x - TARGET_X))} m do alvo. ` +
-      `Pontuação: ${score()}/1000. (Servidor do instrutor inacessível — estás a abrir o ficheiro diretamente?)`;
-    $("debrief-meta").textContent = "Resumo local de emergência.";
+    // Sem servidor (ex.: GitHub Pages): instrutor local no próprio browser.
+    $("debrief-text").textContent = localDebrief(stats());
+    $("debrief-meta").textContent =
+      "Instrutor local (versão sem servidor). O debriefing por IA precisa do servidor local com OPENAI_API_KEY.";
   }
 }
 

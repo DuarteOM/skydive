@@ -14,6 +14,10 @@ contigo sobre isso.
 > ⚠️ É um jogo/simulador. Não é formação de paraquedismo nem substitui
 > instrução real.
 
+**▶ Jogar já no browser/telemóvel:** https://duarteom.github.io/skydive/
+(versão GitHub Pages, com instrutor local; o debriefing por IA precisa
+de correr o servidor local, abaixo.)
+
 ## Como jogar
 
 Requisitos: Python 3.11+ (só biblioteca padrão — **zero dependências**)
